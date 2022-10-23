@@ -4,9 +4,9 @@ The `Applinate` architecture separates your concerns into distinct service types
 
 Starting with a traditional separation of concerns between presentation, logic, and storage, each layer may have one or more service types to facilitate the appropriate types of logic you need in a distributed, temporally decoupled, microservice framework.
 
-  * Orchestrate: Take all actions needed to complete a unit of work (aka use case) with code and through orchestrating other services.
-  * Calculate: Encapsulate reusable domain logic (used during orchestration)
-  * Integrate: Bridge to external systems outside your business logic, such as databases and external APIs.
+  * Orchestrate: Complete a unit of work (aka your use case) with code and by orchestrating other service building blocks.
+  * Calculate: Encapsulate reusable domain logic (used during orchestration).
+  * Integrate: Bridge external systems outside your business logic (such as databases and external APIs).
 
 On top of our service conventions, the bulk of `Applinate` provides you with reusable tools that any of your services can use, such as encryption, compression, messaging (pub-sub), caching, etc.
 
