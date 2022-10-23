@@ -4,9 +4,9 @@ The `Applinate` architecture separates your concerns into distinct service types
 
 Starting with a traditional separation of concerns between presentation, logic, and storage, each layer may have one or more service types to facilitate the appropriate types of logic you need in a distributed, temporally decoupled, microservice framework.
 
-  * Orchestrate: Complete a unit of work (aka your use case) with code and by orchestrating other service building blocks.
-  * Calculate: Encapsulate reusable domain logic (used during orchestration).
-  * Integrate: Bridge external systems outside your business logic (such as databases and external APIs).
+  * _**Orchestrate:**_ Complete a unit of work (aka your use case) with code and by orchestrating other service building blocks.
+  * _**Calculate:**_ Encapsulate reusable domain logic (used during orchestration).
+  * _**Integrate:**_ Bridge external systems outside your business logic (such as databases and external APIs).
 
 On top of our service conventions, the bulk of `Applinate` provides you with reusable tools that any of your services can use, such as encryption, compression, messaging (pub-sub), caching, etc.
 
@@ -17,8 +17,8 @@ On top of our service conventions, the bulk of `Applinate` provides you with reu
 
 The way to dispatch work from your presentation tier (API or UI) into your orchestration microservice is through a `client`.  And there are two primary modes of interaction with `orchestration` services.
 
-* Commands: Commands are dispatched similar to events and handled asynchronously out of band.
-* Queries:  Queries follow the more traditional RPC (remote procedure call) and you will get a response with the query results.
+* _**Commands:**_ Commands are dispatched similar to events and handled asynchronously out of band.
+* _**Queries:**_  Queries follow the more traditional RPC (remote procedure call) and you will get a response with the query results.
 
 ----
 ### Logic Tier
