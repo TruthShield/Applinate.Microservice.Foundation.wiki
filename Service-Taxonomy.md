@@ -15,6 +15,10 @@ On top of our service conventions, the bulk of `Applinate` provides you with reu
 
 `Applinate` does not deal with the presentation concerns, so you can use any front-end technology on top of the `Applinate` architecture.
 
+The `Applinate` way of thinking about the presentation tier is any contract that deals directly with the presentation of your application to consumers.  This includes both your API endpoints (e.g., Rest or Grpc) and your UI code because with high-quality design they provide a model of your application. 
+
+> Note: As an architectural principle, the underlying microservice framework should focus on modeling your business because it will change at a different rate than your application(s).  And you probably don't want button changes in your presentation tier blowing through your business logic like with monolithing code bases (that's the whole point of microservices--a separation of concerns).
+
 The way to dispatch work from your presentation tier (API or UI) into your orchestration microservice is through a `client`.  And there are two primary modes of interaction with `orchestration` services.
 
 * _**Commands:**_ Commands are dispatched similar to events and handled asynchronously out of band.
