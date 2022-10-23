@@ -2,9 +2,13 @@
 
 The `Applinate` architecture separates your concerns into distinct service types used to encapsulate the volatility of different aspects of your system.
 
-You start with a traditional separation of concerns between presentation, logic, and storage. (No sense reinventing the wheel, right?)  And each layer may have one or more services.
+Starting with a traditional separation of concerns between presentation, logic, and storage, each layer may have one or more service types to facilitate the appropriate types of logic you need in a distributed, temporally decoupled, microservice framework.
 
-On top of our service conventions, the bulk of `Applinate` consists of reusable tools that any service can use, such as encryption, compression, messaging (pub-sub), caching, etc.
+  * Orchestrate: Take all actions needed to complete a unit of work (aka use case) with code and through orchestrating other services.
+  * Calculate: Encapsulate reusable domain logic (used during orchestration)
+  * Integrate: Bridge to external systems outside your business logic, such as databases and external APIs.
+
+On top of our service conventions, the bulk of `Applinate` provides you with reusable tools that any of your services can use, such as encryption, compression, messaging (pub-sub), caching, etc.
 
 ----
 ### Presentation Tier
