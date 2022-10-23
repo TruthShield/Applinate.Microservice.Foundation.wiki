@@ -15,6 +15,11 @@ On top of our service conventions, the bulk of `Applinate` provides you with reu
 
 `Applinate` does not deal with the presentation concerns, so you can use any front-end technology on top of the `Applinate` architecture.
 
+The way to dispatch work from your presentation tier (API or UI) into your orchestration microservice is through a `client`.  And there are two primary modes of interaction with `orchestration` services.
+
+* Commands: Commands are dispatched similar to events and handled asynchronously out of band.
+* Queries:  Queries follow the more traditional RPC (remote procedure call) and you will get a response with the query results.
+
 ----
 ### Logic Tier
 
