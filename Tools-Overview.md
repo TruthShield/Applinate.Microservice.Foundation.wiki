@@ -1,4 +1,4 @@
-## Config
+# Configuration
 
 Default configuration implementation looks for a `master-config.json` file in the execution
 directory for the primary configuration settings.  Secrets can be stored in a `secrets.json` file
