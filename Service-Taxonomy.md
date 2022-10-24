@@ -6,7 +6,7 @@ Starting with a traditional separation of concerns between presentation, logic, 
 
   * _**Orchestrate:**_ Complete a unit of work (aka your use case) with code and by orchestrating other service building blocks.
   * _**Calculate:**_ Encapsulate reusable domain logic (used during orchestration).
-  * _**Integrate:**_ Bridge external systems outside your business logic (such as databases and external APIs).
+  * _**Integrate:**_ Consume external systems outside your business logic (e.g., databases and external APIs).
 
 On top of our service conventions, the bulk of `Applinate` provides you with reusable tools that any of your services can use, such as encryption, compression, messaging (pub-sub), caching, etc.
 
@@ -37,9 +37,9 @@ Orchestration services handle incoming requests and orchestrate all sub-services
 
 `Orchestration services` are purposefully stateless for scalability.
 
-#### Work Services
+#### Calculation Services
 
-Work services encapsulate reusable blocks of domain-specific logic.  `Work Services` are also intended to be stateless.
+Calculation services encapsulate reusable blocks of domain-specific logic.  `Calculation Services` are also intended to be stateless.
 
 ----
 ### Storage Layer
@@ -51,3 +51,13 @@ And, the aim is to help users to follow good architectural and design principles
 #### Integration Services
 
 The integration services encapsulate the volatility of integration with external systems.
+
+## Coupling rules
+
+```mermaid
+stateDiagram-v2
+    VIEW_CLIENT --> ORCHESTRATOR: calls
+    ORCHESTRATOR --> INTEGRATOR : orchestrates
+    ORCHESTRATOR --> CALCULATOR : orchestrates
+    CALCULATOR --> INTEGRATOR : can use
+```
