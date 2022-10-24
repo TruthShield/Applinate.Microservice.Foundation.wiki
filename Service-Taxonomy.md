@@ -55,9 +55,27 @@ The integration services encapsulate the volatility of integration with external
 ## Coupling rules
 
 ```mermaid
-stateDiagram-v2
-    VIEW_CLIENT --> ORCHESTRATOR: calls
-    ORCHESTRATOR --> INTEGRATOR : orchestrates
-    ORCHESTRATOR --> CALCULATOR : orchestrates
-    CALCULATOR --> INTEGRATOR : can use
+graph TD
+    subgraph presentation 
+      VIEW_CLIENT 
+      style VIEW_CLIENT fill:#ff0,color:#000
+    end
+    subgraph logic
+      VIEW_CLIENT --> |queries| ORCHESTRATOR
+      VIEW_CLIENT -.-> |commands| ORCHESTRATOR
+      ORCHESTRATOR --> |orchestrates| INTEGRATOR
+      ORCHESTRATOR --> |orchestrates| CALCULATOR 
+      CALCULATOR --> |can use many| INTEGRATOR 
+
+      style ORCHESTRATOR fill:#0f0,color:#000
+      style CALCULATOR fill:#0f0,color:#000
+      style INTEGRATOR fill:#0f0,color:#000
+    end
+    subgraph external
+      INTEGRATOR --> |uses one or more | DATABASE
+      INTEGRATOR --> |uses one or more | API
+
+      style DATABASE fill:#0ff,color:#000
+      style API fill:#0ff,color:#000
+    end
 ```
