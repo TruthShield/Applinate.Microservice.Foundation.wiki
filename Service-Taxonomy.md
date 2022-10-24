@@ -55,8 +55,8 @@ The integration services encapsulate the volatility of integration with external
 ## Coupling rules
 
 ```mermaid
-graph TD
-    subgraph presentation 
+flowchart TD
+    subgraph presentation
       VIEW_CLIENT 
       style VIEW_CLIENT fill:#ff0,color:#000
     end
@@ -78,4 +78,6 @@ graph TD
       style DATABASE fill:#0ff,color:#000
       style API fill:#0ff,color:#000
     end
+    
+
 ```
