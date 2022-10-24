@@ -10,16 +10,8 @@ Also, `Applinate` aims to provide you with a complete library of reusable buildi
 
 And without locking you in to any particular technology.  For example, you can use the `Applinate.Encryption` nuget package to use our encryption libraries, or plug in whatever encryption library you want just by implementing the encryption interface.
 
-
-
 ### Tools
 
 The majority of the `Applinate` code base is reusable tools for every service type.
-
-#### Encryption
-
-```csharp
-public class X{}
-```
 
 
