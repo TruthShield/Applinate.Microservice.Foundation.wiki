@@ -45,7 +45,9 @@ All request messages implement the IReturn&lt;T&gt; interface. This is just a de
 public interface IReturn<TResult>{}
 ```
 
-all request messages must also indicate what type of service they belong to
+And, your response message class must implement `IHaveRequestStatus`
+
+All request messages must also indicate the type of service they are handled by
 - Orchestrator
 - Calculator
 - Integrator
@@ -59,12 +61,15 @@ public sealed class MyCommand:IReturn<MyCommandResponse>
   // payload here
 }
 
-public sealed class MyCommandResponse
+public sealed class MyCommandResponse:IHaveRequestStatus
 {
     // payload here
 }
 ```
-You must define an executor for processing each request.  Request handler classes are in your implementation assembly (preferably with no public surfaces).  They must have a `Service` attribute and implement `IExecuteCommand<TArg, TResult>`.
+
+Next, you must define an executor for processing each request.  They must have a `Service` attribute and implement `IExecuteCommand<TArg, TResult>`.
+
+> Note: We recommend separating your interfaces and implementation into different assemblies to keep your code base healthy (it's better for you long-term but is not requred).  Request handler classes can live in implementation assemblys with no public classes to help you avoid quality degredation, coupling, and long-term maintenance issues. 
 
 ```csharp
 [Service(ServiceType.Orchestration)]
