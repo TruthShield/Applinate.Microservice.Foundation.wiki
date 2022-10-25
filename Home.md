@@ -2,7 +2,9 @@
 
 The aim of `Applinate` is to provide a complete microservice development platform anyone can use with many of the core building blocks already done for you.
 
-Structurally, `Applinate` uses a similar approach as the popular [MediatR](https://github.com/jbogard/MediatR) package for messaging, but helps you be more productive with more of a focus on microservice development and less on plumbing.  
+We are still building out tools, but with `Applinate` our ultimate goal is to give you everything you need to focus 100% on your business logic and presentation so you can completely avoid microservice plumbing code which is usally the most complex and biggest part (80%+) of most code bases which means you can move really fast and beat your competitors while keeping your options open for any future technology upgrades.
+
+Structurally, `Applinate` uses a similar approach as the popular [MediatR](https://github.com/jbogard/MediatR) package for messaging, but helps you be more productive with more of a focus on microservice development and less on plumbing. 
 
 `Applinate` provides a more prescriptive service taxonomy, more tooling, and conventions to separate your plumbing code from your business code.  
 
