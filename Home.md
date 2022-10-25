@@ -110,7 +110,7 @@ namespace MyNamespace
 ```
 ***
 ### Dispatched Commands
-Dispatched requests are used when you need to orchestrate a use case that will mutate data so that it can be executed in a separate process (think scalability).  The immediate return value `DispatchedCommandResponse` just indicates if your command was successfully dispatched, but does not tell you anything about the execution (unline queries).
+Dispatched requests are used when you need to orchestrate a use case that will mutate data so that it can be executed in a separate process (think scalability).  The immediate return value `DispatchedCommandResponse` just indicates if your command was successfully dispatched, but does not tell you anything about the execution.  Dispatched commands is different from RPC queries that return results in the same call.
 
 > note: `Applinate` `Orchestration` services are the only recipients of dispatched commands used to execute use cases that mutate state.  However, dispatched commands can also be used to implement more advanced choreography patterns for long-running operations like the [saga](https://docs.microsoft.com/en-us/azure/architecture/reference-architectures/saga/saga) pattern.  However, we recommend trying to keep your system simple because the Saga pattern adds considerable complexity, and maintenance overhead, and makes it harder to rationalize about your system.
 
