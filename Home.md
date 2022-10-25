@@ -1,45 +1,43 @@
 # Applinate Architecture Overview
+` Applinate` aims to provide a complete microservice development platform where most of the core building blocks are already done for you.
 
-The aim of `Applinate` is to provide a complete microservice development platform anyone can use with many of the core building blocks already done for you.
-
-We are still building out tools, but with `Applinate` our ultimate goal is to give you everything you need to focus 100% on your business logic and presentation so you can completely avoid microservice plumbing code which is usally the most complex and biggest part (80%+) of most code bases which means you can move really fast and beat your competitors while keeping your options open for any future technology upgrades.
+`Applinate` tools are still a work in progress.  However, with `Applinate` our ultimate goal is to give you everything you need to focus 100% on your business logic and presentation.  This way, you can completely avoid microservice plumbing code, which is usually the most complex and biggest part (80%+) of most code bases.  This means you can move fast (outpacing your competitors) while keeping your options open for any future technology upgrades.
 
 Structurally, `Applinate` uses a similar approach as the popular [MediatR](https://github.com/jbogard/MediatR) package for messaging, but helps you be more productive with more of a focus on microservice development and less on plumbing. 
 
 `Applinate` provides a more prescriptive service taxonomy, more tooling, and conventions to separate your plumbing code from your business code.  
 
-Also, `Applinate` aims to provide you with a complete library of reusable building blocks.  You should have less to figure out, less to code, and drastically reduce your cost and time to develop new products.
+Also, `Applinate` aims to provide you with a complete library of reusable building blocks.  It helps when you have less to figure out, less to code, and want to reduce your cost and time to develop new products drastically.
 
-`Applinate` does not lock you in to any particular technology or tools.  For example, you can use the `Applinate.Encryption` nuget package to use our encryption libraries, or plug in whatever encryption library you want just by implementing the encryption interface.
+`Applinate` does not lock you into any particular technology or tools.  For example, you can use the `Applinate. Encryption` nuget package to use our encryption libraries or plug in whatever encryption library you want just by implementing the encryption interface.
 
 ### Tools
 
-The majority of the `Applinate` code base consists of reusable tools used by business logic, clients, and other tools.
+Most of the `Applinate` code base consists of reusable tools used by business logic, clients, and other tools.
 
 ***
 ***
 
 # Applinate Library
 
-`Applinate` is a utility library with the common infrastructure elements needed to 
-run the  app.
+`Applinate` is a utility library with the common infrastructure elements needed to run your app.
 
 ***
 
 ## Orchestration
 
-With an `Applinate` system, your primary entry point for all use cases is an `Orchestrator` service.  Your `Client` only calls `Orchestrator` services and this initial call into your infrastructure code (logic tier) is where `Applinate` makes the distinction between dispatched commands and RPC-style queries.  Once you are 'inside' your logic tier, all services should use RPC-style requests (but you don't have to)
+With an `Applinate` system, your primary entry point for all use cases is an `Orchestrator` service.  Your `Client` only calls `Orchestrator` services, and this initial call into your infrastructure code (logic tier) is where `Applinate` distinguishes between dispatched commands and RPC-style queries.  Once you are 'inside' your logic tier, all services should use RPC-style requests (but you don't have to)
 
-`Applinate` builds on the [Command Query Responsibility Segration (CQRS)](https://docs.microsoft.com/en-us/azure/architecture/patterns/cqrs) pattern.  
+`Applinate` builds on the [Command Query Responsibility Segregation (CQRS)](https://docs.microsoft.com/en-us/azure/architecture/patterns/cqrs) pattern.  
 
-All service calls are made with a request which has a defined response.  The CQRS pattern is achieved by having a special type of request that is not executed immediately, but instead dispatched for later execution: a command.
+You make all `Applinate` service calls with a request having a defined response.  You achieve the CQRS pattern by having a special type of request not to execute immediately.  Instead, you dispatch commands for execution later.
 
-Any `Orchestrator` use case that mutates state should use the command pattern and be dispatched so your system follows an temporally decoupled event-based paradigm, it can scale, and be eventually consistent.
+Any `Orchestrator` use case where you change the state of your system (e.g., change data) should use a command pattern.  This helps you dispatch state mutations so your system follows a temporally decoupled event-based paradigm; it can scale and be eventually consistent.
 
 ***
 ### Requests
 
-All request messages implement the IReturn&lt;T&gt; interface. This is just a decorator interface with no implementation used to designate a class as a command that the system uses.
+All request messages implement the IReturn&lt;T&gt; interface. This decorator interface has no implementation and designates a class as a request.
 
 ```csharp
 public interface IReturn<TResult>{}
@@ -69,7 +67,7 @@ public sealed class MyCommandResponse:IHaveRequestStatus
 
 Next, you must define an executor for processing each request.  They must have a `Service` attribute and implement `IExecuteCommand<TArg, TResult>`.
 
-> Note: We recommend separating your interfaces and implementation into different assemblies to keep your code base healthy (it's better for you long-term but is not requred).  Request handler classes can live in implementation assemblys with no public classes to help you avoid quality degredation, coupling, and long-term maintenance issues. 
+> Note: We recommend separating your interfaces and implementation into different assemblies to keep your code base healthy (it's better for you long-term but is not required).  Request handler classes can live in implementation assemblies with no public classes to help you avoid quality degradation, coupling, and long-term maintenance issues. 
 
 ```csharp
 [Service(ServiceType.Orchestration)]
@@ -89,7 +87,7 @@ internal sealed class MyCommandExecutor : IExecuteCommand<MyCommand, MyCommandRe
 
 `Applinate` automatically wires your commands with the appropriate executor.  There is nothing else you need to do except follow the `Applinate` convention.
 
-Here's an example of how you execuet a request:
+Here's an example of how you execute a request:
 
 ```csharp
 namespace MyNamespace
@@ -112,9 +110,9 @@ namespace MyNamespace
 ```
 ***
 ### Dispatched Commands
-Dispatched commands are used when you need to orchestrate a use case that will mutate data so that it can be executed in a separate process (think scalability).  The immediate return value `DispatchedCommandResponse` jsut indicates if your command was successfully dispatched, but does not tell you anything about the execution (unline queries).
+Dispatched requests are used when you need to orchestrate a use case that will mutate data so that it can be executed in a separate process (think scalability).  The immediate return value `DispatchedCommandResponse` just indicates if your command was successfully dispatched, but does not tell you anything about the execution (unline queries).
 
-> note: `Applinate` `Orchestration` services are the only recipients of dispatched commands used to execute use cases that mutate state.  However, dispatched commands can also be used to implement more advanced coreography patterns for long-running operations like the [saga](https://docs.microsoft.com/en-us/azure/architecture/reference-architectures/saga/saga) pattern.  However, we recommend trying to keep your system simple because the Saga pattern adds considerable complexity, maintenance overhead, and makes it harder to rationalize about your system.
+> note: `Applinate` `Orchestration` services are the only recipients of dispatched commands used to execute use cases that mutate state.  However, dispatched commands can also be used to implement more advanced choreography patterns for long-running operations like the [saga](https://docs.microsoft.com/en-us/azure/architecture/reference-architectures/saga/saga) pattern.  However, we recommend trying to keep your system simple because the Saga pattern adds considerable complexity, and maintenance overhead, and makes it harder to rationalize about your system.
 
 Dispatched commands are defined by commands that implement `ICommand`.
 
@@ -154,21 +152,21 @@ public static class MyClass
 ***
 ## Request Interception
 
-In order to help align with to the [OPC (Open Closed Principle)](https://en.wikipedia.org/wiki/Open%E2%80%93closed_principle) and [SRP (Single Responsibility Principle)](https://en.wikipedia.org/wiki/Single-responsibility_principle), there are two extensions to requests that allow interception, or decoration of their behavior.
+To help align with the [OCP (Open Closed Principle)](https://en.wikipedia.org/wiki/Open%E2%80%93closed_principle) and [SRP (Single Responsibility Principle)](https://en.wikipedia.org/wiki/Single-responsibility_principle), there are two extensions to requests that allow interception, or decoration of their behavior.
 
-If you follow the conventions, `Applinate` will automatically inject the behavior it up when you execute the request.  There is nothing special you have to do to enable interception because it is built into the request execution pipeline.
+Following the conventions, `Applinate` will automatically inject the behavior when you execute the request.  There is nothing special you have to do to enable interception because interception is built into the request execution pipeline.
 
 ***
-### Proxy Interception
+### Basic Interception
 
-Proxy interception is used when there are specific Command/Response pairs you want to add behavior to.  In order to do this, you only have to create a class derived from `CommandInterceptorBase` and 
+Proxy interception is used when there are specific Command/Response pairs you want to add behavior to.  In order to do this, you only have to create a class derived from `InterceptorBase` or `CommandInterceptorBase` and 
 
 > Note: the `Intercept` attribute is optional, and used if you have multiple interceptors and need to specify the order of execution.
 
 example
 ```csharp
 [Intercept(1)]
-public class MyInterceptor : CommandInterceptorBase<MyCommand, MyCommandResult>
+public class MyInterceptor : InterceptorBase<MyCommand, MyCommandResult>
 {
     // this constructor must be present 
     public MyInterceptor(ExecuteDelegate<MyCommand, MyCommandResult> core) : base(core)
@@ -214,14 +212,14 @@ If you want to intercept **all** commands and inject behavior across your entire
 
 This is a less common use case, but extremely useful for broader aspects like logging or tracing.
 
-In order to create a interception factory, you derive a class from `CommandInterceptorFactoryBase` and override the `ExecuteAsync<TArg, TResult>()` method.  This will be automatically be wired up and get called on every command execution.
+To create an interception factory, you derive a class from `InterceptorFactoryBase` and override the `ExecuteAsync<TArg, TResult>()` method.  `Applinate` will automatically wire up the request with the handler.
 
-> Note: the `Intercept` attribute is optional, and used if you have multiple interceptors and need to specify the order of execution.
+> Note: the `Intercept` attribute is optional, and used if you have multiple interceptors and need to specify the execution order.
 
 ```csharp
 
 [Intercept(5)]
-public class MyInterceptorFactory : CommandInterceptorFactoryBase
+public class MyInterceptorFactory : InterceptorFactoryBase
 {
     public override async Task<TResult> ExecuteAsync<TArg, TResult>(ExecuteDelegate<TArg, TResult> next, TArg arg, CancellationToken cancellationToken)
     {
@@ -244,7 +242,7 @@ public class MyInterceptorFactory : CommandInterceptorFactoryBase
 ***
 ## System Taxonomy
 
-The architecture consists of three core service types for your business logic.  `Applinate` is designed to help you encapsulate change in your code base over time (aka volatility based decomposition) by separating concerns of orchestration, calculation, and integration.
+The architecture consists of three core service types for your business logic.  `Applinate` is intended to assist you in encapsulating change in your code base over time (aka volatility-based decomposition) by separating orchestration, calculation, and integration concerns.
 
 ***
 
@@ -255,11 +253,11 @@ The broader system taxonomy consists of five main *types* of services (component
 #### Orchestration Services
 
 - Encapsulates the volatility of use cases and workflow logic. 
-- this is the entry point for all calls
+- Provide the entry point for all calls into your business logic tier.
 
 #### Calculation Services
 - Encapsulated the volatility of reusable domain-specific reusable logic 
-- coarse reusable components in specific to the business domain
+- coarse reusable components specific to the business domain
 
 #### Integration  Services
 
@@ -279,27 +277,27 @@ The broader system taxonomy consists of five main *types* of services (component
 
 There is a strict heirachy of coupling enforced at run-time. Anything not listed below is not allowed and will throw an exception:
 
-* Client Tools - May Call
+* Client Tools—May Call
   * Tool services
   * Orchestration services
-* Orchestration services - May call
+* Orchestration services—May call
   * Tool services
   * Calculation services
   * Integration services
-  * other Orchestrator services (but this should be avoided unless absolutely necessasry)
-* Calculation services - May call
+  * other Orchestrator services (but this should be avoided unless absolutely necessary)
+* Calculation services—May call
   * Tool services
   * Integration services
-* Tool services - May call
+* Tool services—May call
   * Tool services
  
  ***
  ***
  ## IOC (without DI)
 
-Dependency Injection (DI) is one way to achine the [Inversion of Control (IOC)](https://en.wikipedia.org/wiki/Inversion_of_control) principle.  Hoever, it's not always the best way so `Applinate` gives you the option to achieve IOC without DI.
+Dependency Injection (DI) is one way to implement the [Inversion of Control (IOC)] (https://en.wikipedia.org/wiki/Inversion_of_control) principle. However, it's not always the best way, so `Applinate` gives you the option to achieve IOC without DI.
 
-While `Applinate` does not prevent you from using DI, in order to avoid construtor bloat, unnessasry state, facilitate service testing, and reduce complexity you can use tools through a [provider model](https://www.codemag.com/article/0711081/The-Provider-Model), which is `Applinate`'s preferred method of achieving IOC.
+While `Applinate` does not prevent you from using DI, to avoid constructor bloat, avoid unnecessary complexity, facilitate service testing, and reduce complexity, you can use tools through a [provider model](https://www.codemag.com/article/0711081/The-Provider-Model), which is `Applinate`'s preferred method of achieving IOC.
 
  ***
  ***
@@ -316,12 +314,13 @@ todo: add docs
  ***
 ## Structural Conventions
 
-All services have an *.Abstractions assembly to surface their publicly available contracts.
+Services should have an *.Abstractions assembly to surface their publicly available contracts.
 
-All services have an implementation assembly where all types are internal and provide the backing functionality for their abstractions.
+All services have an implementation assembly, where all types are internal and provide the backing functionality for their abstractions.
 
 
 ***
 ***
+
 
 
