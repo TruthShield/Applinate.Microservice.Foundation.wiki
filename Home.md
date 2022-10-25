@@ -24,20 +24,16 @@ run the  app.
 
 ***
 
-<a name="CQRS"></a>
-## CQRS
+## Orchestration
+
+With an `Applinate` system, your primary entry point for all use cases is an `Orchestrator` service.  Your `Client` only calls `Orchestrator` services and this initial call into your infrastructure code (logic tier) is where `Applinate` makes the distinction between dispatched commands and RPC-style queries.  Once you are 'inside' your logic tier, all services should use RPC-style requests (but you don't have to)
 
 `Applinate` builds on the [Command Query Responsibility Segration (CQRS)](https://docs.microsoft.com/en-us/azure/architecture/patterns/cqrs) pattern.  
 
-All service calls are made with a command which has a defined response.  
+All service calls are made with a request which has a defined response.  The CQRS pattern is achieved by having a special type of request that is not executed immediately, but instead dispatched for later execution: a command.
 
-> Note: A query is also a command, so everything revolves around the command concept.
+Any `Orchestrator` use case that mutates state should use the command pattern and be dispatched so your system follows an temporally decoupled event-based paradigm, it can scale, and be eventually consistent.
 
-The CQRS pattern is achieved by having a special type of command that is not executed immediately, but instead dispatched for later execution.  Any `Orchestrator` command that mutates state should be dispatched so your system follows an temporally decoupled event-based paradigm, it can scale, and be eventually consistent.
-
-With an `Applinate` system, your primary entry point for all use cases is an `Orchestrator` service.  Your `Client` only calls `Orchestrator` services and this initial call into your infrastructure code (logic tier) is where we make the distinction between dispatched commands and RPC-style queries.  Once you are 'inside' your logic tier, all services should use RPC-style requests.
-
-<a name="CQRS-commands"></a>
 ***
 ### Requests
 
