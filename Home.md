@@ -12,39 +12,42 @@ And without locking you in to any particular technology.  For example, you can u
 
 ### Tools
 
-The majority of the `Applinate` code base is reusable tools for every service type.
-
-# Applinate.Core
-
-this is a utility library with the common infrastructure elements needed to 
-run the  app.
-
-* [CQRS](#CQRS)
-  * [Commands](#CQRS-commands)
+The majority of the `Applinate` code base consists of reusable tools used by business logic, clients, and other tools.
 
 ***
+***
+
+# Applinate Library
+
+`Applinate` is a utility library with the common infrastructure elements needed to 
+run the  app.
+
 ***
 
 <a name="CQRS"></a>
 ## CQRS
 
-The system is designed from the [Command Query Responsibility Segration (CQRS)](https://docs.microsoft.com/en-us/azure/architecture/patterns/cqrs) pattern.  
+`Applinate` builds on the [Command Query Responsibility Segration (CQRS)](https://docs.microsoft.com/en-us/azure/architecture/patterns/cqrs) pattern.  
 
-All service calls are made with a command which has a defined response.  A query is also a command, so everything revolves around the command concept.
+All service calls are made with a command which has a defined response.  
 
-The CQRS pattern is met by having a special type of command that is not executed immediately, but instead dispatched for later execution.  Any `Orchestrator` command that mutates data should be dispatched.
+> Note: A query is also a command, so everything revolves around the command concept.
+
+The CQRS pattern is achieved by having a special type of command that is not executed immediately, but instead dispatched for later execution.  Any `Orchestrator` command that mutates state should be dispatched so your system follows an temporally decoupled event-based paradigm, it can scale, and be eventually consistent.
+
+With an `Applinate` system, your primary entry point for all use cases is an `Orchestrator` service.  Your `Client` only calls `Orchestrator` services and this initial call into your infrastructure code (logic tier) is where we make the distinction between dispatched commands and RPC-style queries.  Once you are 'inside' your logic tier, all services should use RPC-style requests.
 
 <a name="CQRS-commands"></a>
 ***
-### Commands
+### Requests
 
-All commands implement the IReturn&lt;T&gt; interface. This is just a decorator interface with no implementation used to designate a class as a command that the system uses.
+All request messages implement the IReturn&lt;T&gt; interface. This is just a decorator interface with no implementation used to designate a class as a command that the system uses.
 
 ```csharp
 public interface IReturn<TResult>{}
 ```
 
-all commands must also indicate what type of service they belong to
+all request messages must also indicate what type of service they belong to
 - Orchestrator
 - Calculator
 - Integrator
@@ -63,7 +66,7 @@ public sealed class MyCommandResponse
     // payload here
 }
 ```
-There must be a command executor defined for processing each command.  Handlers are internal classes in the implementation assembly with a `CommandContext` attribute that implement `IExecuteCommand<TArg, TResult>`.
+You must define an executor for processing each request.  Request handler classes are in your implementation assembly (preferably with no public surfaces).  They must have a `Service` attribute and implement `IExecuteCommand<TArg, TResult>`.
 
 ```csharp
 [Service(ServiceType.Orchestration)]
@@ -81,9 +84,9 @@ internal sealed class MyCommandExecutor : IExecuteCommand<MyCommand, MyCommandRe
 
 ```
 
-The system automatically wires the commands with the executor.  There is nothing else needed except following the convention above.
+`Applinate` automatically wires your commands with the appropriate executor.  There is nothing else you need to do except follow the `Applinate` convention.
 
-Commands can be executed with the following code
+Here's an example of how you execuet a request:
 
 ```csharp
 namespace MyNamespace
@@ -106,16 +109,16 @@ namespace MyNamespace
 ```
 ***
 ### Dispatched Commands
-Dispatched commands are used to dispatch a request to mutate data so that it can be executed later.  The immediate return value `DispatchedCommandResponse` is just an indication if the command was successfully dispatched.
+Dispatched commands are used when you need to orchestrate a use case that will mutate data so that it can be executed in a separate process (think scalability).  The immediate return value `DispatchedCommandResponse` jsut indicates if your command was successfully dispatched, but does not tell you anything about the execution (unline queries).
 
-> note: In the system taxonomy `Orchestrator` services are generally the only recipients of dispatched commands and they are used to execute primary business use cases.  However, dispatched commands can also be used to imlement mor advanced coreography patterns like the [saga](https://docs.microsoft.com/en-us/azure/architecture/reference-architectures/saga/saga) pattern.
+> note: `Applinate` `Orchestration` services are the only recipients of dispatched commands used to execute use cases that mutate state.  However, dispatched commands can also be used to implement more advanced coreography patterns for long-running operations like the [saga](https://docs.microsoft.com/en-us/azure/architecture/reference-architectures/saga/saga) pattern.  However, we recommend trying to keep your system simple because the Saga pattern adds considerable complexity, maintenance overhead, and makes it harder to rationalize about your system.
 
-Dispatched commands are defined by commands that implement `IDispatchedCommand`.
+Dispatched commands are defined by commands that implement `ICommand`.
 
-> note: `IDispatchedCommand` is just a special case if `IReturn<TResponse>`
+> note: `ICommand` is just a special case if `IReturn<TResponse>`
 
 ```csharp
-public interface IDispatchedCommand:IReturn<DispatchedCommandResponse>{ }
+public interface ICommand:IReturn<CommandResponse>{ }
 ```
 
 example
@@ -123,7 +126,7 @@ example
 ```csharp
 
 [Service(ServiceType.Orchestration)]
-public sealed record MyDispatchedCommand : IDispatchedCommand
+public sealed record MyDispatchedCommand : ICommand
 {
     // payload
 }
@@ -142,15 +145,15 @@ public static class MyClass
 }
 ```
 
-> note: dispatched commands will generally return other messages with server as event notifications
+> note: `Applinate` provides service event notifications so you can monitor request execution.
 
 
 ***
-## Command Interception
+## Request Interception
 
-In order to help align with to the [OPC (Open Closed Principle)](https://en.wikipedia.org/wiki/Open%E2%80%93closed_principle) and [SRP (Single Responsibility Principle)](https://en.wikipedia.org/wiki/Single-responsibility_principle), there are two extensions to command that allow interception, or decoration of their behavior.
+In order to help align with to the [OPC (Open Closed Principle)](https://en.wikipedia.org/wiki/Open%E2%80%93closed_principle) and [SRP (Single Responsibility Principle)](https://en.wikipedia.org/wiki/Single-responsibility_principle), there are two extensions to requests that allow interception, or decoration of their behavior.
 
-If you follow the conventions, the system will automatically inject the behavior it up when you execute the command.  There is nothing special you have to do to enable interception because it is built into command execution.
+If you follow the conventions, `Applinate` will automatically inject the behavior it up when you execute the request.  There is nothing special you have to do to enable interception because it is built into the request execution pipeline.
 
 ***
 ### Proxy Interception
@@ -204,9 +207,9 @@ public class MyInterceptor : CommandInterceptorBase<MyCommand, MyCommandResult>
 
 ### Interception Factory
 
-If you want to intercept **all** commands and inject behavior across the entire system (**every** command/response pair) you can use an interception factory.  
+If you want to intercept **all** commands and inject behavior across your entire system (**every** command/response pair) you can use an interception factory.  
 
-This is a less common use case, but extremely useful for broader aspects like logging.
+This is a less common use case, but extremely useful for broader aspects like logging or tracing.
 
 In order to create a interception factory, you derive a class from `CommandInterceptorFactoryBase` and override the `ExecuteAsync<TArg, TResult>()` method.  This will be automatically be wired up and get called on every command execution.
 
@@ -238,14 +241,13 @@ public class MyInterceptorFactory : CommandInterceptorFactoryBase
 ***
 ## System Taxonomy
 
-The architecture consists of four service types with the intent of
-encapsulating volatility (change).
+The architecture consists of three core service types for your business logic.  `Applinate` is designed to help you encapsulate change in your code base over time (aka volatility based decomposition) by separating concerns of orchestration, calculation, and integration.
 
 ***
 
 ### Service Types
 
-The system taxonomy consists of five main *types* of services (components).  These are the reusable building blocks for the system.
+The broader system taxonomy consists of five main *types* of services (components).  These are the reusable building blocks for the system.
 
 #### Orchestration Services
 
@@ -272,7 +274,7 @@ The system taxonomy consists of five main *types* of services (components).  The
 
 ### Service Type Coupling Restrictions
 
-There is a strict heirachy of coupling enforced at run-time. Anything not listed below is not allowed so only the following are valid:
+There is a strict heirachy of coupling enforced at run-time. Anything not listed below is not allowed and will throw an exception:
 
 * Client Tools - May Call
   * Tool services
@@ -292,9 +294,9 @@ There is a strict heirachy of coupling enforced at run-time. Anything not listed
  ***
  ## IOC (without DI)
 
- Dependency injection (DI) is not the only, (or best way) to achine the [Inversion of Control (IOC)](https://en.wikipedia.org/wiki/Inversion_of_control) principle.
+Dependency Injection (DI) is one way to achine the [Inversion of Control (IOC)](https://en.wikipedia.org/wiki/Inversion_of_control) principle.  Hoever, it's not always the best way so `Applinate` gives you the option to achieve IOC without DI.
 
- In order to avoid construtor bloat, unnessasry state, and reduce complexity most core capabilites are exposed using the [provider model](https://www.codemag.com/article/0711081/The-Provider-Model), which is the `Applinage` preferred method of achieving IOC in this system.
+While `Applinate` does not prevent you from using DI, in order to avoid construtor bloat, unnessasry state, facilitate service testing, and reduce complexity you can use tools through a [provider model](https://www.codemag.com/article/0711081/The-Provider-Model), which is `Applinate`'s preferred method of achieving IOC.
 
  ***
  ***
