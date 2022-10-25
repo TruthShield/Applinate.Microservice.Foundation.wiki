@@ -3,13 +3,13 @@
 
 `Applinate` tools are still a work in progress.  However, with `Applinate` our ultimate goal is to give you everything you need to focus 100% on your business logic and presentation.  This way, you can completely avoid microservice plumbing code, which is usually the most complex and biggest part (80%+) of most code bases.  This means you can move fast (outpacing your competitors) while keeping your options open for any future technology upgrades.
 
-Structurally, `Applinate` uses a similar approach as the popular [MediatR](https://github.com/jbogard/MediatR) package for messaging, but helps you be more productive with more of a focus on microservice development and less on plumbing. 
-
 `Applinate` provides a more prescriptive service taxonomy, more tooling, and conventions to separate your plumbing code from your business code.  
 
 Also, `Applinate` aims to provide you with a complete library of reusable building blocks.  It helps when you have less to figure out, less to code, and want to reduce your cost and time to develop new products drastically.
 
 `Applinate` does not lock you into any particular technology or tools.  For example, you can use the `Applinate. Encryption` nuget package to use our encryption libraries or plug in whatever encryption library you want just by implementing the encryption interface.
+
+> Note: Structurally, `Applinate` uses a similar approach as the popular [MediatR](https://github.com/jbogard/MediatR) package for messaging, but helps you be more productive with more of a focus on microservice development and less on plumbing. 
 
 ### Tools
 
