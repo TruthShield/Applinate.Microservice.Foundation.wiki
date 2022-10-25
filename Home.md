@@ -52,7 +52,7 @@ all commands must also indicate what type of service they belong to
 example:
 
 ```csharp
-[CommandContext(CommandType.Orchestrator)]
+[Service(ServiceType.Orchestration)]
 public sealed class MyCommand:IReturn<MyCommandResponse>
 {
   // payload here
@@ -66,7 +66,7 @@ public sealed class MyCommandResponse
 There must be a command executor defined for processing each command.  Handlers are internal classes in the implementation assembly with a `CommandContext` attribute that implement `IExecuteCommand<TArg, TResult>`.
 
 ```csharp
-[CommandContext(CommandType.Orchestrator)]
+[Service(ServiceType.Orchestration)]
 internal sealed class MyCommandExecutor : IExecuteCommand<MyCommand, MyCommandResult>
 {
     public async Task<MyCommandResult> ExecuteAsync(
@@ -122,7 +122,7 @@ example
 
 ```csharp
 
-[CommandContext(CommandType.Orchestrator)]
+[Service(ServiceType.Orchestration)]
 public sealed record MyDispatchedCommand : IDispatchedCommand
 {
     // payload
