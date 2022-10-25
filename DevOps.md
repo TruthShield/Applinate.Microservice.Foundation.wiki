@@ -1,4 +1,4 @@
-# DevOps
+# Overview
 
 Build health is the priority
   - We use the [trunk based development](https://trunkbaseddevelopment.com/) model.
@@ -10,8 +10,6 @@ Build health is the priority
   - We require all changes undergo a peer review before being merged.
   - We constantly enhance our build pipeline to automate as much of the review as possible.
 - We use [Nuke](https://nuke.build/) for C# builds.
-
-The back-end stack is C#
 
 ### Setup
 ```posh
