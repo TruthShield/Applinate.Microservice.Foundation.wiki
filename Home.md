@@ -295,7 +295,7 @@ There is a strict heirachy of coupling enforced at run-time. Anything not listed
  ***
  ## IOC (without DI)
 
-Dependency Injection (DI) is one way to implement the [Inversion of Control (IOC)] (https://en.wikipedia.org/wiki/Inversion_of_control) principle. However, it's not always the best way, so `Applinate` gives you the option to achieve IOC without DI.
+Dependency Injection (DI) is one way to implement the [Inversion of Control (IOC)](https://en.wikipedia.org/wiki/Inversion_of_control) principle. However, it's not always the best way, so `Applinate` gives you the option to achieve IOC without DI.
 
 While `Applinate` does not prevent you from using DI, to avoid constructor bloat, avoid unnecessary complexity, facilitate service testing, and reduce complexity, you can use tools through a [provider model](https://www.codemag.com/article/0711081/The-Provider-Model), which is `Applinate`'s preferred method of achieving IOC.
 
