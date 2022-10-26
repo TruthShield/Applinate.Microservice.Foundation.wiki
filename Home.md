@@ -14,7 +14,7 @@ Using `Applinate` microservice building blocks gives your team less plumbing to 
 
 > Note: Structurally, `Applinate` uses a similar approach as the popular [MediatR](https://github.com/jbogard/MediatR) package for messaging, but helps you be more productive with more of a focus on microservice development and less on plumbing. 
 
-### Tools
+## Tools
 
 `Applinate` builds on a solid foundation while providing you with reusable tools you can use from your business logic.
 
@@ -24,6 +24,7 @@ Using `Applinate` microservice building blocks gives your team less plumbing to 
   * Microservice harness <sup>(coming Soon)</sup>
   * Decision Tables <sup>(coming Soon)</sup>
 * Microservice Tools
+  * Initialization (built into the foundation library)
   * PubSub <sup>(coming Soon)</sup>
   * Compression <sup>(coming Soon)</sup>
     * `Applinate.Microservice.Compression.Abstractions` is the interface for using compression in your microservices.
@@ -38,6 +39,60 @@ Using `Applinate` microservice building blocks gives your team less plumbing to 
 
 ***
 
+# Intro
+
+Let's walk through the different aspects of the `Applinate` service taxonomy, or if you are itching to see how it works you can [click here](#code) to jump right to the code samples.
+
+### Service Types
+
+The broader system taxonomy consists of five main *types* of services (components).  These are the reusable building blocks for the system.
+* Client
+* Orchestration
+* Calculation
+* Integration
+* Tools (build your own or use the `Applinate` toolset to save time)
+
+#### Orchestration Services
+
+- Encapsulates the volatility of use cases and workflow logic. 
+- Provide the entry point for all calls into your business logic tier.
+
+#### Calculation Services
+- Encapsulated the volatility of reusable domain-specific reusable logic 
+- coarse reusable components specific to the business domain
+
+#### Integration  Services
+
+- encapsulates the volatility of physical storage or external services
+
+#### Tool Services 
+
+- Encapsulated the volatility of reusable logic not specific to any particular business domain
+
+
+#### Client Tool
+
+- the client tools used to call a manager
+***
+
+### Service Type Coupling Restrictions
+
+There is a strict heirachy of coupling enforced at run-time. Anything not listed below is not allowed and will throw an exception:
+
+* Client Tools—May Call
+  * Tool services
+  * Orchestration services
+* Orchestration services—May call
+  * Tool services
+  * Calculation services
+  * Integration services
+  * other Orchestrator services (but this should be avoided unless absolutely necessary)
+* Calculation services—May call
+  * Tool services
+  * Integration services
+* Tool services—May call
+  * Tool services
+
 ## Orchestration
 
 With an `Applinate` system, your primary entry point for all use cases is an `Orchestrator` service.  Your `Client` only calls `Orchestrator` services, and this initial call into your infrastructure code (logic tier) is where `Applinate` distinguishes between dispatched commands and RPC-style queries.  Once you are 'inside' your logic tier, all services should use RPC-style requests (but you don't have to)
@@ -49,6 +104,7 @@ You make all `Applinate` service calls with a request having a defined response.
 Any `Orchestrator` use case where you change the state of your system (e.g., change data) should use a command pattern.  This helps you dispatch state mutations so your system follows a temporally decoupled event-based paradigm; it can scale and be eventually consistent.
 
 ***
+<a id="code" />
 ### Requests
 
 All request messages implement the IReturn&lt;T&gt; interface. This decorator interface has no implementation and designates a class as a request.
@@ -260,50 +316,6 @@ The architecture consists of three core service types for your business logic.  
 
 ***
 
-### Service Types
-
-The broader system taxonomy consists of five main *types* of services (components).  These are the reusable building blocks for the system.
-
-#### Orchestration Services
-
-- Encapsulates the volatility of use cases and workflow logic. 
-- Provide the entry point for all calls into your business logic tier.
-
-#### Calculation Services
-- Encapsulated the volatility of reusable domain-specific reusable logic 
-- coarse reusable components specific to the business domain
-
-#### Integration  Services
-
-- encapsulates the volatility of physical storage or external services
-
-#### Tool Services 
-
-- Encapsulated the volatility of reusable logic not specific to any particular business domain
-
-
-#### Client Tool
-
-- the client tools used to call a manager
-***
-
-### Service Type Coupling Restrictions
-
-There is a strict heirachy of coupling enforced at run-time. Anything not listed below is not allowed and will throw an exception:
-
-* Client Tools—May Call
-  * Tool services
-  * Orchestration services
-* Orchestration services—May call
-  * Tool services
-  * Calculation services
-  * Integration services
-  * other Orchestrator services (but this should be avoided unless absolutely necessary)
-* Calculation services—May call
-  * Tool services
-  * Integration services
-* Tool services—May call
-  * Tool services
  
  ***
  ***
