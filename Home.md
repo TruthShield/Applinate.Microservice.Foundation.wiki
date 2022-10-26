@@ -106,6 +106,9 @@ Any `Orchestrator` use case where you change the state of your system (e.g., cha
 
 ***
 <a id="code" />
+
+# How it Works
+ 
 ### Requests
 
 All request messages implement the IReturn&lt;T&gt; interface. This decorator interface has no implementation and designates a class as a request.
