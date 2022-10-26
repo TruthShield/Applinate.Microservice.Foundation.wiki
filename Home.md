@@ -54,25 +54,26 @@ The broader system taxonomy consists of five main *types* of services (component
 
 #### Orchestration Services
 
-- Encapsulates the volatility of use cases and workflow logic. 
+- Encapsulate the volatility of your use cases and workflow logic. 
 - Provide the entry point for all calls into your business logic tier.
 
 #### Calculation Services
-- Encapsulated the volatility of reusable domain-specific reusable logic 
-- coarse reusable components specific to the business domain
+- Encapsulate the volatility of your reusable domain-specific reusable logic 
+- Provide coarse reusable components specific to the business domain
 
 #### Integration  Services
 
-- encapsulates the volatility of physical storage or external services
+- Encapsulate the volatility of your physical storage and external services
 
 #### Tool Services 
 
-- Encapsulated the volatility of reusable logic not specific to any particular business domain
+- Encapsulate the volatility of reusable logic not specific to any particular business domain (build your own or use the `Applinate` toolset)
 
 
 #### Client Tool
 
-- the client tools used to call a manager
+- Your client used to trigger and Orchestration or Query.
+
 ***
 
 ### Service Type Coupling Restrictions
