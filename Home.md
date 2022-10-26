@@ -36,6 +36,7 @@ Using `Applinate` microservice building blocks gives your team less plumbing to 
   * Authentication <sup>(coming Soon)</sup>
   * Authorization <sup>(coming Soon)</sup>
   * Payments & Product Provisioning <sup>(coming Soon)</sup>
+  * User Profiles <sup>(coming Soon)</sup>
 
 ***
 
