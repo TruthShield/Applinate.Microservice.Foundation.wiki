@@ -1,5 +1,5 @@
 # Applinate Microservice Architecture Overview
-` Applinate` aims to provide a complete microservice development platform where most of the core building blocks are already done for you.
+` Applinate` aims to provide a complete microservice development platform where most of the core building blocks are done for you.
 
 The `Applinate` suite of tools will be open-sourced to give you everything you need to focus 100% on your business logic and presentation.  This way, you can completely avoid microservice plumbing code, which is usually the most complex and biggest part (80%+) of most code bases.  This means you can move fast (outpacing your competitors) while keeping your options open for any future technology upgrades.
 
