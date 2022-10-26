@@ -1,13 +1,16 @@
-# Applinate Architecture Overview
+# Applinate Microservice Architecture Overview
 ` Applinate` aims to provide a complete microservice development platform where most of the core building blocks are already done for you.
 
-`Applinate` tools are still a work in progress.  However, with `Applinate` our ultimate goal is to give you everything you need to focus 100% on your business logic and presentation.  This way, you can completely avoid microservice plumbing code, which is usually the most complex and biggest part (80%+) of most code bases.  This means you can move fast (outpacing your competitors) while keeping your options open for any future technology upgrades.
+The `Applinate` suite of tools will be open-sourced to give you everything you need to focus 100% on your business logic and presentation.  This way, you can completely avoid microservice plumbing code, which is usually the most complex and biggest part (80%+) of most code bases.  This means you can move fast (outpacing your competitors) while keeping your options open for any future technology upgrades.
 
-`Applinate` provides a more prescriptive service taxonomy, more tooling, and conventions to separate your plumbing code from your business code.  
+`Applinate` provides a prescriptive service taxonomy, tooling, and conventions to help you separate plumbing code from your business code.  This means you 
+* Help your junior engineers avoid getting lost in the weeds so they are more productive, you can scale your organization, and protect yourself from source code degredation.
+* Help your senior engineers focus solely on infrastructure so you foster an culture where your most senior resources are invested in making more junior resources productive so you can scale you organization.
+* Get a jump-start with reusable tools to ship faster.
 
-Also, `Applinate` aims to provide you with a complete library of reusable building blocks.  It helps when you have less to figure out, less to code, and want to reduce your cost and time to develop new products drastically.
+Also, `Applinate` aims to provide you with a complete library of reusable building blocks.  Give your team less to figure out more time to focus on your businessness which means you cut the cost and time it takes to develop new products by 50% (or more).
 
-`Applinate` does not lock you into any particular technology or tools.  For example, you can use the `Applinate. Encryption` nuget package to use our encryption libraries or plug in whatever encryption library you want just by implementing the encryption interface.
+`Applinate` does not lock you into any particular technology or tools.  For example, you can use the `Applinate.Microservice.Encryption.Abstractions` and `Applinate.Microservice.Encryption.Core` nuget package to use our encryption libraries or plug in whatever encryption library you want just by implementing the encryption interfaces in `Applinate.Microservice.Encryption.Abstractions`.
 
 > Note: Structurally, `Applinate` uses a similar approach as the popular [MediatR](https://github.com/jbogard/MediatR) package for messaging, but helps you be more productive with more of a focus on microservice development and less on plumbing. 
 
