@@ -8,7 +8,7 @@ The `Applinate` suite of tools will be open-sourced to give you everything you n
 * Help your senior engineers focus solely on infrastructure so you foster an culture where your most senior resources are invested in making more junior resources productive so you can scale you organization.
 * Get a jump-start with reusable tools to ship faster.
 
-Also, `Applinate` aims to provide you with a complete library of reusable building blocks.  Give your team less to figure out more time to focus on your businessness which means you cut the cost and time it takes to develop new products by 50% (or more).
+Using `Applinate` microservice building blocks gives your team less plumbing to figure out and more time to focus on your businessness which means you cut the cost and time it takes to develop new products significantly.
 
 `Applinate` does not lock you into any particular technology or tools.  For example, you can use the `Applinate.Microservice.Encryption.Abstractions` and `Applinate.Microservice.Encryption.Core` nuget package to use our encryption libraries or plug in whatever encryption library you want just by implementing the encryption interfaces in `Applinate.Microservice.Encryption.Abstractions`.
 
