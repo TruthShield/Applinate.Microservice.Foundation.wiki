@@ -16,7 +16,7 @@ Using `Applinate` microservice building blocks gives your team less plumbing to 
 
 ### Tools
 
-Most of the `Applinate` code base consists of reusable tools used by business logic, clients, and other tools.
+`Applinate` builds on a solid foundation while providing you with reusable tools you can use from your business logic.
 
 * `Applinate.Microservice.Foundation` is the core library with common infrastructure elements needed to build your microservices.
 * Helper Libraries
@@ -24,6 +24,7 @@ Most of the `Applinate` code base consists of reusable tools used by business lo
   * Microservice harness <sup>(coming Soon)</sup>
   * Decision Tables <sup>(coming Soon)</sup>
 * Microservice Tools
+  * PubSub <sup>(coming Soon)</sup>
   * Compression <sup>(coming Soon)</sup>
     * `Applinate.Microservice.Compression.Abstractions` is the interface for using compression in your microservices.
     * `Applinate.Microservice.Compression.Core` is the interface for using compression in your microservices.
