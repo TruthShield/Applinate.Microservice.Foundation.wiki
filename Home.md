@@ -1,20 +1,74 @@
 # Applinate Microservice Architecture Overview
 ` Applinate` aims to provide a complete microservice development platform where most of the core building blocks are done for you.
 
-The `Applinate` suite of tools will be open-sourced to give you everything you need to focus 100% on your business logic and presentation.  This way, you can completely avoid microservice plumbing code, which is usually the most complex and biggest part (80%+) of most code bases.  This means you can move fast (outpacing your competitors) while keeping your options open for any future technology upgrades.
+## Sneak Peak
+
+With Applinate, you create a service endpoint, implement it, and call it in three easy steps.  When you follow the conventions, all the wiring is done for you.
+
+Here's how easy it is.
+
+### Step 1. Define your service endpoint.
+
+Write a contract for a request and response (your service contract endpoint).
+
+```csharp
+[Service(ServiceType.Orchestration)]
+public sealed class MyRequest:IReturn<MyResponse>
+{
+  // payload here
+}
+
+
+public sealed class MyResponse:IHaveRequestStatus
+{
+    // payload here
+}
+```
+
+### Step 2. Implement your service.
+
+```csharp
+[Service(ServiceType.Orchestration)]
+internal sealed class MyService : IHandleRequest<MyRequest, MyResponse>
+{
+    public async Task<MyResponse> ExecuteAsync(
+        MyCommand arg,
+        CancellationToken cancellationToken = default)
+    {
+        // logic here
+
+        // return MyResponse
+    }
+}
+```
+
+### Step 3. Call your Service
+
+```csharp
+var request = new MyRequest();
+var response = await request.ExecuteAsync();
+```
+
+...That's it.
+
+Now, let's dive into the weeds a bit.
+
+## Why Applinate?
+
+I'm open-sourcing the complete suite of `Applinate` add-ons to give you the building blocks you need assemble your services and shift that infrastructure investment to your business logic and presentation.  This way, you can completely avoid reinventing the microservice plumbing, which is usually the most complex and biggest part (80%+) of most code bases.  This means you can move fast (outpacing your competitors) while keeping your options open for any future technology upgrades.
 
 `Applinate` provides a prescriptive service taxonomy, tooling, and conventions to help you separate plumbing code from your business code.  This means you 
 * Help your junior engineers avoid getting lost in the weeds so they are more productive, you can scale your organization, and protect yourself from source code degredation.
 * Help your senior engineers focus solely on infrastructure so you foster an culture where your most senior resources are invested in making more junior resources productive so you can scale you organization.
 * Get a jump-start with reusable tools to ship faster.
 
-Using `Applinate` microservice building blocks gives your team less plumbing to figure out and more time to focus on your businessness which means you cut the cost and time it takes to develop new products significantly.
+Using `Applinate` microservice building blocks gives your team less complex plumbing to figure out and more time to focus on delivering value to your customers while cutting the cost and time it takes to develop new features.
 
 `Applinate` does not lock you into any particular technology or tools.  For example, you can use the `Applinate.Microservice.Encryption.Abstractions` and `Applinate.Microservice.Encryption.Core` nuget package to use our encryption libraries or plug in whatever encryption library you want just by implementing the encryption interfaces in `Applinate.Microservice.Encryption.Abstractions`.
 
-> Note: Structurally, `Applinate` uses a similar approach as the popular [MediatR](https://github.com/jbogard/MediatR) package for messaging, but helps you be more productive with more of a focus on microservice development and less on plumbing. 
+> Note: Structurally, `Applinate` uses a similar approach as the popular [MediatR](https://github.com/jbogard/MediatR) package for messaging, but with additional tools focused on microservice development to protect you from unnessasry plumbing details. 
 
-## Tools
+## How? Tools.
 
 `Applinate` builds on a solid foundation while providing you with reusable tools you can use from your business logic.
 
@@ -40,7 +94,7 @@ Using `Applinate` microservice building blocks gives your team less plumbing to 
 
 ***
 
-# Intro
+# Architectural Approach
 
 Let's walk through the different aspects of the `Applinate` service taxonomy, or if you are itching to see how it works you can [click here](#code) to jump right to the code samples.
 
@@ -129,12 +183,12 @@ example:
 
 ```csharp
 [Service(ServiceType.Orchestration)]
-public sealed class MyCommand:IReturn<MyCommandResponse>
+public sealed class MyRequest:IReturn<MyResponse>
 {
   // payload here
 }
 
-public sealed class MyCommandResponse:IHaveRequestStatus
+public sealed class MyResponse:IHaveRequestStatus
 {
     // payload here
 }
@@ -146,7 +200,7 @@ Next, you must define an executor for processing each request.  They must have a
 
 ```csharp
 [Service(ServiceType.Orchestration)]
-internal sealed class MyCommandExecutor : IExecuteCommand<MyCommand, MyCommandResult>
+internal sealed class MyService : IHandleRequest<MyCommand, MyResponse>
 {
     public async Task<MyCommandResult> ExecuteAsync(
         MyCommand arg,
